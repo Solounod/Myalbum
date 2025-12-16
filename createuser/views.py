@@ -62,9 +62,9 @@ class LoginUser(View):
                     login(request, user_auth)
                     return redirect('home')
                 else:
-                    messages.error(request, "EL usuario o la contraceña no son validos")  
+                    messages.error(request, "EL usuario o la contraseña no son validos")  
             else:
-                messages.error(request, "EL usuario o la contraceña no son validos")
+                messages.error(request, "EL usuario o la contraseña no son validos")
 
         
         form = AuthenticationFormStyle()

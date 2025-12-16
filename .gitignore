@@ -1,4 +1,5 @@
 db.sqlite3
-proyectomyalbun
+venv
 __pycache__
 *.jpg
+media

@@ -1,14 +1,58 @@
 {% extends "createuser/base.html" %}
 
 {% block content %}
-    <div class="container">
-        <div>
-            <h1 class="text-center">Created album</h1>
-        </div>
-        <form action="" method="POST">{% csrf_token %}
+<div class="row justify-content-center align-items-center fade-in-up" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6"> 
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            
+            <div class="card-header bg-white border-0 pt-5 pb-0 text-center">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3" style="width: 70px; height: 70px;">
+                    <i class="fa-solid fa-folder-plus fa-2x"></i>
+                </div>
+                <h2 class="fw-bold text-dark">Nuevo Álbum</h2>
+                <p class="text-muted small">Crea una colección para organizar tus mejores momentos.</p>
+            </div>
 
-            {{form.as_p}}
-            <button class="btn btn-success" type="submit">Enviar</button>
-        </form>
+            <div class="card-body p-5 pt-4">
+                <form action="" method="POST" class="custom-form">{% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-secondary ps-1">
+                                {{ field.label }}
+                            </label>
+                            
+                            <div class="input-group">
+                                {{ field }}
+                            </div>
+
+                            {% if field.help_text %}
+                                <div class="form-text small opacity-75 mt-1">
+                                    <i class="fa-solid fa-circle-info me-1"></i>{{ field.help_text }}
+                                </div>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1 ps-1">
+                                    <i class="fa-solid fa-circle-exclamation me-1"></i>{{ field.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-5 border-top pt-4">
+                        <a href="{% url 'home' %}" class="btn btn-light rounded-pill px-4 fw-bold text-muted">
+                            Cancelar
+                        </a>
+                        <button class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold" type="submit">
+                            <i class="fa-solid fa-check me-2"></i> Crear Álbum
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
     </div>
+</div>
 {% endblock %}

@@ -1,25 +1,64 @@
 {% extends "createuser/index.html" %}
+{% load static %}
 
 {% block contentalbum %}
-    <h3 class="m-3 pt-3">Photos the album {{album.name_album}}</h3>
-    <div class="container">
-        <div class="row d-flex justify-content-center row-cols-4 shadow p-3">
+<div class="container pt-4 mb-5">
+    
+    <div class="d-flex align-items-center justify-content-between mb-4 fade-in-up">
+        <div>
+            <h3 class="fw-bold text-dark m-0">
+                <i class="fa-regular fa-images text-primary me-2"></i>{{ album.name_album }}
+            </h3>
+            <p class="text-muted small mb-0">Colección de fotos</p>
+        </div>
+        <a href="{% url 'displayalbum' %}" class="btn btn-outline-secondary rounded-pill btn-sm">
+            <i class="fa-solid fa-arrow-left me-1"></i> Volver
+        </a>
+    </div>
 
-            <div class="zoom-img" id="zoomImgBox">
-                <img src="{{ photo.photo.url }}" id="zoomImg" alt="">
-                <span onclick="closeImg()">X</span>
-            </div>
+    <div class="lightbox-overlay" id="zoomImgBox">
+        <button class="close-lightbox" id="closeBtn">&times;</button>
+        <img src="" id="zoomImgDisplay" alt="Zoom Preview">
+    </div>
 
-            {% for photo in photos %}
-                <div class="col">
-                    <img  src="{{ photo.photo.url }}" class="img-fluid img-thumbnail img-photo"  id="zoomImg" >
-                    <div class="d-flex justify-content-center mt-1">
-                        <a class="btn d-inline btn-danger" href="{% url 'delete_photo' photo.id %}">Eliminar</a>
-                        <a class="btn d-inline btn-success mx-1" href="{{ photo.photo.url }}" download>descargar</a>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 fade-in-up">
+        
+        {% for photo in photos %}
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                    
+                    <div class="photo-card-img-container js-zoom-trigger" data-img-url="{{ photo.photo.url }}">
+                        <img src="{{ photo.photo.url }}" class="img-photo" alt="Foto">
+                        <div class="hover-overlay">
+                            <i class="fa-solid fa-magnifying-glass-plus text-white fa-2x"></i>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-white border-top-0 py-3 d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Opciones:</small>
+                        <div>
+                            <a href="{{ photo.photo.url }}" download class="btn btn-light btn-sm rounded-circle text-success me-1" title="Descargar">
+                                <i class="fa-solid fa-download"></i>
+                            </a>
+                            <a href="{% url 'delete_photo' photo.id %}" class="btn btn-light btn-sm rounded-circle text-danger hover-delete" title="Eliminar" onclick="return confirm('¿Seguro que deseas eliminar esta foto?');">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            {% endfor %}
-        </div>
+            </div>
+        
+        {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="text-muted opacity-50 mb-3">
+                    <i class="fa-solid fa-camera fa-4x"></i>
+                </div>
+                <h4>Álbum vacío</h4>
+                <a href="{% url 'formphoto' %}" class="btn btn-primary rounded-pill mt-2">
+                    Subir foto
+                </a>
+            </div>
+        {% endfor %}
     </div>
-    
+</div>
 {% endblock %}

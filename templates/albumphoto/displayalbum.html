@@ -1,20 +1,75 @@
 {% extends "createuser/index.html" %}
 {% load static %}
+
 {% block contentalbum %}
-    <div class="container">
-        <div class="bg-light shadow">
-            <h3 class="m-3 pt-3">Mis albums</h3>
-                <div class="row row-cols-3">
-                {% for album in albums %}
-                    <div class="col">
-                        <a class="btn d-block" >{{ album.name_album }}</a>
-                        <img class="mx-auto d-block" src="{% static 'img/carpeta.png' %}">
-                        <a class="btn d-inline btn-success mx-1" href="{% url 'displayphoto' album.id %}">Ver</a>
-                        <a class="btn d-inline btn-danger" href="{% url 'delete_album' album.id %}">Eliminar</a>
-                        
-                    </div>
-                {% endfor %}
-                </div>
-        </div>
+<div class="container pt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 fade-in-up">
+        <h3 class="fw-bold text-dark m-0">
+            <i class="fa-solid fa-layer-group text-primary me-2"></i>Mi Galería
+        </h3>
+        <a href="{% url 'formalbum' %}" class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm">
+            <i class="fa-solid fa-plus me-1"></i> Nuevo
+        </a>
     </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 fade-in-up">
+        
+        {% for album in albums %}
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-card">
+                    
+                    <div class="card-body text-center py-4">
+                        <a href="{% url 'displayphoto' album.id %}" class="text-decoration-none">
+                            <div class="mb-3 position-relative d-inline-block">
+                                <i class="fa-regular fa-folder-open fa-4x text-warning opacity-75"></i>
+                                <span class="position-absolute top-100 start-100 translate-middle badge rounded-pill bg-light text-dark border">
+                                    <i class="fa-solid fa-arrow-right small"></i>
+                                </span>
+                            </div>
+                            
+                            <h5 class="card-title fw-bold text-dark text-truncate mb-1 px-2">
+                                {{ album.name_album }}
+                            </h5>
+                            <p class="card-text small text-muted">Ver colección</p>
+                        </a>
+                    </div>
+
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center pb-3 pt-0">
+                        <a href="{% url 'displayphoto' album.id %}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                            <small>Abrir</small>
+                        </a>
+                        
+                        <a href="{% url 'delete_album' album.id %}" class="btn btn-light btn-sm rounded-circle text-danger hover-delete" title="Eliminar Álbum" onclick="return confirm('¿Estás seguro de que quieres eliminar este álbum y todas sus fotos?');">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        
+        {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="mb-3 text-muted opacity-50">
+                    
+                    <i class="fa-regular fa-folder-open fa-6x"></i>
+                </div>
+                <h4 class="text-muted fw-bold">No tienes álbumes aún</h4>
+                <p class="text-secondary mb-4">Crea tu primera colección para empezar a subir fotos.</p>
+                <a href="{% url 'formalbum' %}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                    Crear mi primer álbum
+                </a>
+            </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<style>
+    /* Estilo específico para el botón de borrar al pasar el mouse */
+    .hover-delete:hover {
+        background-color: #fee2e2 !important; /* Rojo muy suave */
+        color: #dc2626 !important; /* Rojo fuerte */
+    }
+</style>
+
 {% endblock %}

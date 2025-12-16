@@ -1,12 +1,44 @@
 {% extends "createuser/base.html" %}
 
 {% block content %}
-    <div class="container mt-5">
-        <div class="shadow p-3 mb-5 bg-body rounded bg-light">
-            <form action=""  method="POST">{% csrf_token %}
-                <p class="fs-2">Confirmas eliminar permanentemente el album seleccionado {{album.name_album}}<p>
-                <button class="btn btn-danger" type="submit">Confirmar</button>
-            </form>
+<div class="row justify-content-center align-items-center fade-in-up" style="min-height: 80vh;">
+    <div class="col-md-5 col-lg-4">
+        
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden text-center">
+            <div class="card-body p-5">
+                
+                <div class="mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle" style="width: 80px; height: 80px;">
+                        <i class="fa-solid fa-triangle-exclamation fa-3x animate__animated animate__pulse animate__infinite"></i>
+                    </div>
+                </div>
+
+                <h2 class="fw-bold text-dark mb-3">¿Estás seguro?</h2>
+                
+                <p class="text-muted mb-4">
+                    Estás a punto de eliminar permanentemente el álbum: <br>
+                    <span class="fw-bold text-dark fs-5">"{{ album.name_album }}"</span>
+                </p>
+                
+                <div class="alert alert-warning small rounded-3 border-0 bg-warning bg-opacity-10 text-warning-emphasis">
+                    <i class="fa-solid fa-circle-info me-1"></i> Esta acción no se puede deshacer y borrará todas las fotos dentro.
+                </div>
+
+                <form action="" method="POST" class="mt-4">{% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-danger btn-lg rounded-pill shadow-sm fw-bold" type="submit">
+                            Sí, eliminar álbum
+                        </button>
+                        
+                        <a href="{% url 'displayalbum' %}" class="btn btn-light btn-lg rounded-pill text-muted fw-bold">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+
+            </div>
         </div>
+
     </div>
+</div>
 {% endblock %}

@@ -1,27 +1,111 @@
 {% extends "createuser/base.html" %}
+{% load static %}
 
 {% block content %}
+
     {% if user.is_authenticated %}
-        <div><h1 class="text-center mt-3">Album de {{ user.username }}</h1></div>
-        <div class="d-flex justify-content-center pt-2">
-            <a class="btn btn-success m-1" href="{% url 'formalbum' %}" role="button" >Crear album</a>
-            <a class="btn btn-success m-1" href="{% url 'formphoto' %}" role="button" >Guardar fotografia</a>
-             <a class="btn btn-success m-1" href="{% url 'displayalbum' %}" role="button" >Ver mis albums</a>
-        </div>
-        
-            {% block contentalbum %}
-            {% endblock %}
-                   
-    {% else %}
-    <div class="mt-5 pt-2 ">
-        <div class="m-5">
-            <h1 class="text-center">My Album</h1>
-        </div>
-        <div class="d-grid gap-2 col-6 mx-auto">
-            <a class="btn btn-success" href="{% url 'login' %}" role="button">Login</a>
-            <a class="btn btn-success" href="{% url 'register' %}" role="button">Register</a>
+    <div class="row justify-content-center fade-in-up">
+        <div class="col-lg-10">
+            
+            <div class="card shadow-sm border-0 mb-4 rounded-4 overflow-hidden">
+                <div class="card-body p-4 bg-white">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="fw-bold text-dark mb-1">Hola, {{ user.username }} 👋</h2>
+                            <p class="text-muted mb-0">Gestiona tus recuerdos desde aquí.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            <span class="badge bg-primary rounded-pill px-3 py-2">
+                                <i class="fa-solid fa-star me-1"></i> Miembro Pro
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-5">
+                <div class="col-md-4">
+                    <a href="{% url 'formalbum' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card bg-primary text-white">
+                            <div class="card-body text-center py-4">
+                                <i class="fa-solid fa-folder-plus fa-3x mb-3 opacity-75"></i>
+                                <h5 class="fw-bold">Crear Álbum</h5>
+                                <p class="small opacity-75 mb-0">Organiza una nueva colección</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'formphoto' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card bg-success text-white">
+                            <div class="card-body text-center py-4">
+                                <i class="fa-solid fa-cloud-arrow-up fa-3x mb-3 opacity-75"></i>
+                                <h5 class="fw-bold">Subir Foto</h5>
+                                <p class="small opacity-75 mb-0">Guarda un nuevo recuerdo</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'displayalbum' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card bg-info text-white">
+                            <div class="card-body text-center py-4">
+                                <i class="fa-solid fa-images fa-3x mb-3 opacity-75"></i>
+                                <h5 class="fw-bold">Mis Álbumes</h5>
+                                <p class="small opacity-75 mb-0">Explora tu galería completa</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    {% block contentalbum %}
+                        <div class="text-center py-5 text-muted">
+                            <i class="fa-regular fa-image fa-3x mb-3 text-secondary"></i>
+                            <p>Selecciona una opción arriba para comenzar.</p>
+                        </div>
+                    {% endblock %}
+                </div>
+            </div>
 
         </div>
     </div>
+    {% else %}
+    <div class="row align-items-center py-5 fade-in-up">
+        <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+            <h1 class="display-4 fw-bold mb-3 text-dark">
+                Tus recuerdos, <br> <span class="text-primary">seguros y organizados.</span>
+            </h1>
+            <p class="lead text-muted mb-4">
+                My Album es la forma más sencilla de guardar tus momentos favoritos, organizarlos en colecciones y acceder a ellos desde cualquier lugar.
+            </p>
+            <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-lg-start">
+                <a class="btn btn-primary btn-lg px-4 gap-3 rounded-pill shadow-sm" href="{% url 'login' %}">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i> Iniciar Sesión
+                </a>
+                <a class="btn btn-outline-dark btn-lg px-4 rounded-pill" href="{% url 'register' %}">
+                    Crear Cuenta Gratis
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-6 text-center">
+            
+            <div class="p-5 bg-white rounded-circle shadow-lg d-inline-block position-relative">
+                <i class="fa-solid fa-photo-film fa-6x text-primary"></i>
+                <div class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger p-3 shadow">
+                    <i class="fa-solid fa-heart fa-2x"></i>
+                </div>
+                <div class="position-absolute top-100 start-0 translate-middle badge rounded-pill bg-success p-3 shadow">
+                    <i class="fa-solid fa-check fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
     {% endif %}
+
 {% endblock %}

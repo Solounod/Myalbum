@@ -7,8 +7,8 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 class UserCreationFormStyle(UserCreationForm):
     username = forms.CharField(label="Nombre de usuario",widget=forms.TextInput(attrs={'class':'form-control m-3', 'placeholder':'Nombre usuario'}))
     email = forms.EmailField(required=True, help_text="Requerido, 254 caracteres, debe ser un email valido.", widget=forms.TextInput(attrs={'class':'form-control m-3'}))
-    password1 = forms.CharField(label="Contraceña",widget=forms.PasswordInput(attrs={'class':'form-control m-3', 'placeholder':'Contraceña'}))
-    password2 = forms.CharField(label="Repetir contraceña",widget=forms.PasswordInput(attrs={'class':'form-control m-3', 'placeholder':'Repetir contraceña'}))
+    password1 = forms.CharField(label="Contraseña",widget=forms.PasswordInput(attrs={'class':'form-control m-3', 'placeholder':'Contraseña'}))
+    password2 = forms.CharField(label="Repetir contraseña",widget=forms.PasswordInput(attrs={'class':'form-control m-3', 'placeholder':'Repetir contraseña'}))
 
     
 
@@ -25,4 +25,4 @@ class UserCreationFormStyle(UserCreationForm):
 
 class AuthenticationFormStyle(AuthenticationForm):
     username = forms.CharField(label="Nombre de usuario",widget=forms.TextInput(attrs={'class':'form-control m-3', 'placeholder':'Nombre usuario'}))
-    password = forms.CharField(label="Contraceña",widget=forms.PasswordInput(attrs={'class':'form-control m-3', 'placeholder':'Contraceña'}))
+    password = forms.CharField(label="Contraseña",widget=forms.PasswordInput(attrs={'class':'form-control m-3', 'placeholder':'Contraseña'}))
