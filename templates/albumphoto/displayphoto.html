@@ -23,7 +23,7 @@
 
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 fade-in-up">
         
-        {% for photo in photos %}
+        {% for photo in page_obj %}
             <div class="col">
                 <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
                     
@@ -61,4 +61,56 @@
         {% endfor %}
     </div>
 </div>
+{% if page_obj.has_other_pages %}
+<nav aria-label="Navegación de páginas" class="mt-4 mb-5 fade-in-up">
+    <ul class="pagination justify-content-center">
+        
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link rounded-start-pill" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link rounded-start-pill">&laquo;</span>
+            </li>
+        {% endif %}
+
+        {% for i in custom_range %}
+            
+            {% if page_obj.number == i %}
+                <li class="page-item active" aria-current="page">
+                    <span class="page-link shadow-sm">{{ i }}</span>
+                </li>
+            
+            {% else %}
+                {% if i == page_obj.paginator.ELLIPSIS %}
+                    <li class="page-item disabled">
+                        <span class="page-link border-0">...</span>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                    </li>
+                {% endif %}
+            {% endif %}
+
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link rounded-end-pill" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link rounded-end-pill">&raquo;</span>
+            </li>
+        {% endif %}
+
+    </ul>
+</nav>
+{% endif %}
 {% endblock %}
