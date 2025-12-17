@@ -62,12 +62,15 @@ def display_album(request):
 
 def display_photos(request, id):
     album = get_object_or_404(Album, id=id)
-
     photos = MyPhoto.objects.filter(album=album)
+
     paginator = Paginator(photos, 8)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
-    return render(request, 'albumphoto/displayphoto.html', {"album":album, "page_obj":page_obj})
+    custom_range = page_obj.paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1)
+    return render(request, 'albumphoto/displayphoto.html', {"album":album, 
+                                                            "page_obj":page_obj, 
+                                                            "custom_range": custom_range})
 
 
 class DeletePhoto(DeleteView):
