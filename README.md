@@ -1,31 +1,132 @@
 
 
-My album
+# 📸 My Album | Personal Photo Gallery
 
-This is an application, which I created to improve my skills with Django, and possibly a scalable project to 
-bring it to production. The main idea is a personal image album, 
-where each user can save their images, download them, delete them, all this privately.
+![Python](https://img.shields.io/badge/Python-3.12%2B-blue?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.2%2B-092E20?style=for-the-badge&logo=django&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
 
-This is mainly for you in research mode to learn user authentication and file handling, with the Django framework.
+> A secure, modern, and responsive web application for managing personal photo collections. Built with a focus on clean architecture, user privacy, and intuitive UI/UX design.
 
+---
 
-Features
+## 🖼️ Project Overview      
 
--The application is developed with the Django framework to work its backend.
--In the frontend I use bootstrap and pure css.
--Pure javascript was also used to a lesser extent for some of the image gallery features.
--The database in its development phase is being managed with sqlite, which is the default django database, then in production it will be changed.
+**My Album** is a full-stack web application designed to simulate a private digital asset management system. It allows users to create themed albums, upload high-quality images, and manage their gallery in a secure environment.
 
+The project demonstrates proficiency in **Django MVT architecture**, **User Authentication flows**, **CRUD operations**, and **Modern Frontend Development** using Bootstrap 5 and vanilla JavaScript for interactive elements like Lightbox viewing.
 
-Usage
+## ✨ Key Features
 
---The application has an authentication system.
--Once registered you can authenticate yourself and through the interface create an album with a specific theme or date, 
-then you can upload your images.
--In addition, if you forget your password, you can easily recover it with your email.
--The images saved in your albums can be downloaded whenever you like.
--The images can be seen in the gallery of each album created by the user.
+### 🔐 User Management
+* **Secure Authentication:** Complete Login/Register system with session management.
+* **Password Recovery:** Integrated SMTP flow for password resets via email.
+* **Privacy First:** Users can only access, edit, or delete their own albums and photos.
 
-Credits
+### 📂 Gallery & Asset Management
+* **Dynamic Albums:** Create, update, and delete albums to organize photos by themes.
+* **Smart Uploads:** Image handling with validation.
+* **Interactive Gallery:**
+    * **Lightbox Zoom:** Custom JavaScript implementation to view images in full screen without reloading.
+    * **Download & Share:** Direct download links for stored images.
+* **Pagination:** Optimized performance using Django Paginator for large collections.
 
-- This project was built by Igancio Rojas Aravena
+### 🎨 UI/UX Design
+* **Modern Interface:** Glassmorphism effects, card-based layout, and smooth CSS transitions.
+* **Fully Responsive:** optimized for Mobile, Tablet, and Desktop using Bootstrap 5 grid system.
+* **User Feedback:** Interactive alerts and confirmation modals for destructive actions (deletions).
+
+---
+
+## 🛠️ Tech Stack
+
+| Component | Technology | Description |
+| :--- | :--- | :--- |
+| **Backend** | Python & Django | Core logic, ORM, and Routing. |
+| **Frontend** | HTML5 / CSS3 | Semantic markup and custom styling (Glassmorphism). |
+| **Framework** | Bootstrap 5 | Responsive grid and UI components. |
+| **Scripting** | JavaScript (ES6) | DOM manipulation for the Lightbox feature. |
+| **Admin** | Django Jazzmin | Enhanced, customizable admin dashboard interface. |
+| **Database** | SQLite | Development database (Scalable to PostgreSQL). |
+
+---
+
+## 📸 Screenshots
+
+*(Place your screenshots here. See instructions below)*
+
+| **Dashboard** | **Lightbox View** |
+|:---:|:---:|
+| ![Dashboard](screenshots/dashboard.png) | ![Lightbox](screenshots/zoom.png) |
+
+| **Albums** | **Detail album view** |
+|:---:|:---:|
+| ![Albums](screenshots/albums.png) | ![Detail-album](screenshots/albumdetail.png) |
+
+| **Mobile View** | **Login Screen** |
+|:---:|:---:|
+| ![Mobile](screenshots/dashboard-mobile.png) | ![Login](screenshots/loginmobile.png) |
+
+| **Custom admin** | 
+|:---:|
+| ![Mobile](screenshots/customadmin.png) | 
+
+---
+
+## 🚀 Installation & Setup
+
+If you want to run this project locally, follow these steps:
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/Solounod/Myalbum.git
+    cd my-album
+    ```
+
+2.  **Create and activate a Virtual Environment:**
+    ```bash
+    # Windows
+    python -m venv venv
+    venv\Scripts\activate
+
+    # Mac/Linux
+    python3 -m venv venv
+    source venv/bin/activate
+    ```
+
+3.  **Install dependencies:**
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+4.  **Set up the Database:**
+    ```bash
+    python manage.py makemigrations
+    python manage.py migrate
+    ```
+
+5.  **Create a Superuser (Optional):**
+    ```bash
+    python manage.py createsuperuser
+    ```
+
+6.  **Run the Server:**
+    ```bash
+    python manage.py runserver
+    ```
+
+7.  Access the app at `http://127.0.0.1:8000/`
+
+---
+
+## 📬 Contact & Credits
+
+This project was designed and developed by **Ignacio Rojas Aravena**.
+
+* **LinkedIn:** [www.linkedin.com/in/ignacio-rojas-aravena](https://www.linkedin.com/in/ignacio-rojas-aravena)
+* **Email:** [rojas.ignacio.a.1@gmail.com](mailto:rojas.ignacio.a.1@gmail.com)
+
+---
+*© 2025 Ignacio Rojas Aravena. All Rights Reserved.*
+
